@@ -22,7 +22,7 @@ don't need to go through the VPN at all.
 For browsing the web distinct browser instances should be used. Here it may be useful to lock the
 lock the browser even further - like putting it in a [firejail](https://firejail.wordpress.com/).
 
-## Experiments
+## Experiments - Discussion
 
 Coming from a very basic VPN setup using ntctl, openconnect, vpnc I tested following ways:
 
