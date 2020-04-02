@@ -93,6 +93,8 @@ for users without administration privileges.
 
 nsrun was written in order to understand the namespacing concept and write a program as simple as
 possible and just to be able to run a program in another network namespace by an ordinary user.
+Since it is not possible to this via shell scripting (setuid and setcap is problematic) I wrote
+a simple C program.
 It should be possible to use it in a wrapper script and just use `exec` to run (for example)
 terminal emulators in it. The current implementation is simple and (hopefully) will not expose
 new threads in comparison to a situation with a global namespace.
