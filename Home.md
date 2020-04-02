@@ -54,4 +54,47 @@ Other services like internal web sites can be connected using ssh as a SOCKS pro
 
 Of course other services can be started inside the namespace - like an proxy server and other stuff.
 
+#### Considerations
+
+DNS lookups are usually be done by the underlying libc using /etc/resolv.conf. If we only have one
+global resolv.conf and need independent DNS servers for VPN and non-VPN usage we should consider running
+two dnsmasq instances - one inside the namespace and another global one listening both to 127.0.0.1 - with
+the joy of namespaces this is possible. The resolv.conf then just points to 127.0.0.1 and always uses
+the correct dnsmasq instance.
+Another way would be to overlay or bind mount another resolv configuration within the namespace. Firejail
+is using this approach.
+
 #### Modifications
+
+Of course we are able to let other programs join this namespace later on. This can be done using
+`sudo ip netns exec $NETNSNAME /usr/bin/program`. Other ways are using `nsenter`, `firejail` or manually
+bind mounting the /proc/PID/ns/net from a namespaced process to /proc/$$/ns/net. This way we can run
+arbitrary programs namespaced. One of the Problems is that a namespace can only be changed using root
+privileges. So when using the basic tools (ip netns) to run a program as a user we need to do something like:
+`sudo ip netns exec $NETNSNAME /usr/bin/su -c /usr/bin/bash - $USERNAME`. Using this to run many programs
+like terminals or shells leads to many useless entries in the process table. We can't simple `exec` them.
+
+Using `nsenter` is similar but nicer:
+`sudo /usr/bin/nsenter --net=/var/run/netns/$NETNSNAME -S $UID /usr/bin/bash`
+This get's rid of using `su` but still uses sudo. nsenter can do a lot more - like joining other namespaces
+like IPC, Mount, PID, User, UTS, …
+
+Next in the zoo: `firejail`
+`firejail --name="vpn-bastion" --hostname="vpn-bastion" --noprofile --netns="$NETNSNAME" -- /usr/bin/bash`
+In this example I did not only joined the namespace but also modified the hostname inside of it using a
+UTS namespace. 
+Firejail does a lot more behind the scenes - it creates a complete sandbox, we can't even see processes
+outside of it using `ps x`. It should be possible to configure firejail in a way to make it usable
+for users without administration privileges.
+
+`nsjail`
+
+
+
+
+## Tools
+
+* iputils
+* nsenter
+* firejail
+* nsjail
