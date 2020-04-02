@@ -104,7 +104,7 @@ Since it is not possible to do this via simple shell scripting (setuid and setca
 a simple C program.
 It should be possible to use it in a wrapper script and just use `exec` to run (for example)
 terminal emulators in it. The current implementation is simple and (hopefully) will not expose
-new threads in comparison to a situation with a global namespace.
+new treads in comparison to a situation with a global namespace.
 
 One possible usage scenario is using a wrapper script like:
 
