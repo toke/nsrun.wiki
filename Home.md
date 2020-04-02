@@ -89,8 +89,44 @@ for users without administration privileges.
 
 `nsjail`
 
+##### nsrun
 
+nsrun was written in order to understand the namespacing concept and write a program as simple as
+possible and just to be able to run a program in another network namespace by an ordinary user.
+It should be possible to use it in a wrapper script and just use `exec` to run (for example)
+terminal emulators in it. The current implementation is simple and (hopefully) will not expose
+new threads in comparison to a situation with a global namespace.
 
+One possible usage scenario is using a wrapper script like:
+
+```shell
+#!/usr/bin/sh
+: "${NNS:=default}"
+
+export NNS
+
+case $NNS in
+    default) exec $@ ;;
+    *) exec /usr/local/bin/nsrun /var/run/netns/$NNS $@ ;;
+esac
+```
+This exposes the namespace name in an environment variable NNS and executes programs.
+It can be called like `NNS=vpnns $HOME/.local/bin/nswrapper /usr/bin/alacritty` and it
+will run alacritty inside the namespace vpnns (if it is available).
+
+Within my desktop environment (I use [sway](https://swaywm.org)) I can switch namespaces:
+
+```
+set $mode_ns "Namespace (v)pn (n)one"
+mode $mode_ns bindsym {
+    i           set $NNS vpnns   ; mode "default"
+    n           set $NNS default ; mode "default"
+    Return      mode "default"
+    Escape      mode "default"
+}
+bindsym $mod+Shift+n mode $mode_ns
+$mod+Shift+Return       exec NNS=$NNS $HOME/.local/bin/nsrun /usr/bin/alacritty --class=NS_$NNS
+```
 
 ## Tools
 
