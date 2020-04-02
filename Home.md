@@ -116,10 +116,10 @@ will run alacritty inside the namespace vpnns (if it is available).
 
 Within my desktop environment (I use [sway](https://swaywm.org)) I can switch namespaces:
 
-```
+```i3wm
 set $mode_ns "Namespace (v)pn (n)one"
 mode $mode_ns bindsym {
-    i           set $NNS vpnns   ; mode "default"
+    v           set $NNS vpnns   ; mode "default"
     n           set $NNS default ; mode "default"
     Return      mode "default"
     Escape      mode "default"
@@ -127,6 +127,9 @@ mode $mode_ns bindsym {
 bindsym $mod+Shift+n mode $mode_ns
 $mod+Shift+Return       exec NNS=$NNS $HOME/.local/bin/nsrun /usr/bin/alacritty --class=NS_$NNS
 ```
+This way I can press MOD-Shift-n + v to switch the VPN mode to vpn and then when using
+the keybinding MOD-Shift-Return start my terminal inside the selected namespace. Of course other
+programs can be prefixed with nsrun too.
 
 ## Tools
 
