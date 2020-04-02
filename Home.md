@@ -6,7 +6,11 @@ Experiments with linux network namespaces.
 
 Because of COVID-19 I had to think about my work from home setup and using the VPN wisely.
 This lead to different ideas, experiments and tools. One of this experiments is using a 
-network namespace for vpn usage.
+network namespace for VPN usage.
+
+Split VPN setups may work but have several drawbacks. First of all the company policy may
+not allow them. Other problems are keeping possible routing and network information up to
+date especially in large coorporations with many independent teams.
 
 ## A Plan
 
