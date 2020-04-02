@@ -134,7 +134,7 @@ mode $mode_ns bindsym {
     Escape      mode "default"
 }
 bindsym $mod+Shift+n mode $mode_ns
-$mod+Shift+Return       exec NNS=$NNS $HOME/.local/bin/nsrun /usr/bin/alacritty --class=NS_$NNS
+$mod+Shift+Return       exec NNS=$NNS $HOME/.local/bin/nsrun /usr/bin/alacritty --class=NSTERM
 ```
 This way I can press MOD-Shift-n + v to switch the VPN mode to vpn and then when using
 the keybinding MOD-Shift-Return start my terminal inside the selected namespace. Of course other
