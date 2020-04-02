@@ -66,18 +66,25 @@ is using this approach.
 
 #### Modifications
 
-Of course we are able to let other programs join this namespace later on. This can be done using
-`sudo ip netns exec $NETNSNAME /usr/bin/program`. Other ways are using `nsenter`, `firejail` or manually
-bind mounting the /proc/PID/ns/net from a namespaced process to /proc/$$/ns/net. This way we can run
-arbitrary programs namespaced. One of the Problems is that a namespace can only be changed using root
-privileges. So when using the basic tools (ip netns) to run a program as a user we need to do something like:
+Of course we are able to let other programs join this namespace later on.
+
+##### ip netns
+
+This can be done using `sudo ip netns exec $NETNSNAME /usr/bin/program`. Other ways are using
+`nsenter`, `firejail` or manually bind mounting the /proc/PID/ns/net from a namespaced process
+to /proc/$$/ns/net. This way we can run arbitrary programs namespaced. One of the Problems
+is that a namespace can only be changed using root privileges. So when using the basic tools
+(ip netns) to run a program as a user we need to do something like:
 `sudo ip netns exec $NETNSNAME /usr/bin/su -c /usr/bin/bash - $USERNAME`. Using this to run many programs
 like terminals or shells leads to many useless entries in the process table. We can't simple `exec` them.
 
+##### nsenter
 Using `nsenter` is similar but nicer:
 `sudo /usr/bin/nsenter --net=/var/run/netns/$NETNSNAME -S $UID /usr/bin/bash`
 This get's rid of using `su` but still uses sudo. nsenter can do a lot more - like joining other namespaces
 like IPC, Mount, PID, User, UTS, …
+
+##### firejail
 
 Next in the zoo: `firejail`
 `firejail --name="vpn-bastion" --hostname="vpn-bastion" --noprofile --netns="$NETNSNAME" -- /usr/bin/bash`
@@ -87,9 +94,9 @@ Firejail does a lot more behind the scenes - it creates a complete sandbox, we c
 outside of it using `ps x`. It should be possible to configure firejail in a way to make it usable
 for users without administration privileges.
 
-`nsjail`
+##### nsjail
 
-##### nsrun
+##### nsrun - (this one)
 
 nsrun was written in order to understand the namespacing concept and write a program as simple as
 possible and just to be able to run a program in another network namespace by an ordinary user.
