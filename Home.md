@@ -140,6 +140,11 @@ This way I can press MOD-Shift-n + v to switch the VPN mode to vpn and then when
 the keybinding MOD-Shift-Return start my terminal inside the selected namespace. Of course other
 programs can be prefixed with nsrun too.
 
+I also added the environment variable NNS to my Prompt so see what namespace is active. I planned
+to change the border color of my windows according to the namespace but currently
+this is [not possible](https://github.com/swaywm/sway/issues/3177).
+
+
 ## Tools
 
 * iputils
