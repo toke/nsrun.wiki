@@ -64,7 +64,7 @@ the correct dnsmasq instance.
 Another way would be to overlay or bind mount another resolv configuration within the namespace. Firejail
 is using this approach.
 
-#### Modifications
+#### Joining the network namespace
 
 Of course we are able to let other programs join this namespace later on.
 
